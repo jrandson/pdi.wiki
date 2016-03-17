@@ -1,0 +1,19 @@
+:source-highlighter: pygments
+:stem:
+:hardbreaks:
+
+= Processamento Digital de Imagens =
+
+José Randson  <jrandson@gmail.com>
+Victor Afonso <victorsabino@rocketmail.com>
+
+== Primeira Lista de Exercicios ==
+
+Programa regions.cpp
+Programa trocaderegioes.cpp
+Programa labeling.cpp
+Programa equalize.cpp
+Programa motiondetector.cpp
+Programa lapgauss.cpp
+Programa tiltshift.cpp
+Programa tiltshiftvideo.cpp
