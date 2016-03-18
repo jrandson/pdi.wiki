@@ -1,3 +1,6 @@
+:toc: left
+:toc-title: Titulo
+:toclevels: 4
 :source-highlighter: pygments
 :stem:
 :hardbreaks:
