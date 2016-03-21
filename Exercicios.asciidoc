@@ -184,24 +184,19 @@ image::https://github.com/jrandson/pdi/blob/master/histogram/histogramEquilized.
 Para o motiondetector, foi usado a função compareHist() que retorna um valor que é tratado para uma simulação de um alarme, se houver qualquer diferença entre um histograma N e outro N+1 a função compareHist() retorna um valor que nesse caso foi chamado de d e então ele é tratado como um limiar, de acordo com a função de comparação utilizada. Foi usado apenas o histograma de cor vermelha para fins de comparação. O código a seguir resolve o problema proposto.
 
 [source, c++]
-
 	//Uma nova captura é feita aqui e um novo calculo do histograma e feito 
 	//De acordo com a matriz R ( N+1 );
     cap >> image;
-
     split (image, planes);
     calcHist(&planes[0], 1, 0, Mat(), histAux, 1,
              &nbins, &histrange,
              uniform, acummulate);
-
     normalize(histAux, histAux, 0, histImgR.rows, NORM_MINMAX, -1, Mat());
-
     d = compareHist(histAux, histR,CV_COMP_BHATTACHARYYA);
-
     if(d>0.05 )
         cout<<"Warning Warning Warning"<<endl;
-
     imshow("image1",image);
+
 
 No caso em que o d está próximo de 0, quer dizer que não existe nenhuma movimentação recente, caso haja alguma movimentação esse d aumenta podendo chegar a 1 que significa que a imagem anterior e totalmente diferente da imagem atual, ou seja, houve movimentação no instante da comparação dos histogramas N e N+1. O calculo do histograma (N) foi feito aproveitando o código fornecido. 
 
