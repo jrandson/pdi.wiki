@@ -101,9 +101,59 @@ Para o caso em que precisa-se contar a quantidade de objetos, primeiro deve-se r
 	}
   }
 
-image::https://github.com/jrandson/pdi/blob/master/bolhas.png [imagem original]
+image::https://github.com/jrandson/pdi/blob/master/bolhas.png[imagem original] image::https://github.com/jrandson/pdi/blob/master/bolhasemborda.png[imagem com cor de fundo trocada]
 
-image::
+As imagens acima mostram a original e a imagem sem as bordas. 
+O próximo passo é mudar a cor de fundo da imagem para uma outra cor diferentes de preto, que neste caso será onde os buracos poderão ser contados, o código a seguir resolve o problema alterando a cor apenas das bordas da imagem.
+
+[source, c++]
+ //Mudando a cor do fundo da imagem
+  for(int i=0; i<height; i++){
+    for(int j=0; j<width; j++){
+	if(image.at<uchar>(i,j) == 0 && i == 1 || i == height - 1 || j == 1 || j == width - 1){
+		p.x=j;
+		p.y=i;
+		floodFill(image,p,20);
+	   }
+	}
+  }  
+
+image::https://github.com/jrandson/pdi/blob/master/bolhacordefundotrocada.png[imagem com cor das bordas trocada]
+
+A imagem acima mostra sutilmente a mudança de cor da imagem original, fazendo com que os buracos fiquem com uma cor diferente da cor de fundo da imagem, sendo assim possível contar os objetos com buraco e sem buraco. O próximo código resolve o problema de contagem de objetos com buracos e sem buracos, porém não foi possível distinguir um objeto com mais e um buraco. 
+
+[source, c++]
+  //Contando imagens com buracos
+  for(int i=0; i<height; i++){
+    for(int j=0; j<width; j++){
+	if(image.at<uchar>(i,j) == 0){
+		p.x=j;
+		p.y=i;
+		floodFill(image,p,255);
+		obj_with_hole++;
+	   }
+	}
+  }
+// contado a quantidade de objetos existentes
+  nobjects=0;
+  for(int i=0; i<height; i++){
+    for(int j=0; j<width; j++){
+	if(image.at<uchar>(i,j) == 255){
+		// achou um objeto
+		nobjects++;
+		p.x=j;
+		p.y=i;
+		floodFill(image,p,nobjects);
+	   }
+	}
+  }
+
+image::https://github.com/jrandson/pdi/blob/master/bolhapreenchida.png[Imagem pronta para ser verificada]
+
+A imagem acima está pronta para ser analisada e pronta para ser feita a contabilização de objetos, a saída do algoritmo será mostrada na figura abaixo. O valor 21 representa a quantidade de objetos encontrada. O restante é auto explicativo.
+
+image::https://github.com/jrandson/pdi/blob/master/bolhasquant.png[quantidade de objetos]
+
 === Programa equalize.cpp ===
 Para equalizar os quadros capturados pelo vídeo,a única modificação realizada foi adicionar uma chamada para a função equalizeHist, antes do cálculo do histograma da imagem.
 
@@ -132,6 +182,12 @@ Abaixo vemos a imagem de um dos quadros equalizados durante a captura do vídeo.
 image::https://github.com/jrandson/pdi/blob/master/histogram/histogramEquilized.png[Quadro equalizado após a captura pela câmera de vídeo.]
 
 === Programa motiondetector.cpp ===
+Para o motiondetector, foi usado a função compHist() que retorna um valor que é tratado para uma simulaçao de um alarme, se houver qualquer diferença entre um histograma N e outro N+1 a função compHist() retorna um valor que nesse caso foi chamado de d e então ele é tratado como um limiar, de acordo com a função de comparação utilizada. Foi usado apenas o histograma de cor vermelha para fins de comparação. O código a seguir resolve o problema proposto.
+
+[source, c++]
+
+
+
 === Programa lapgauss.cpp ===
 
 Nesta questão, o efeito laplgauss foi obtido simplesmente aplicando um filtro laplaciano seguido de um filtro gaussiano.
