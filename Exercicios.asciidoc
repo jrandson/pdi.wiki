@@ -32,6 +32,44 @@ image::https://github.com/jrandson/pdi/blob/master/regions/negativo.png[Negativo
 
 
 === Programa trocaderegioes.cpp ===
+O programa troca_de_regioes fornece uma troca de regiões da imagem fornecida, cria-se uma cópia dela e a cópia é usada para fornecer a troca de regiões, após as iterações, a imagem é então embaralhada de acordo com os loops aqui feitos.
+
+[source,c++]
+image.copyTo(c_image);
+  namedWindow("janela",WINDOW_AUTOSIZE);
+  imshow("janela", image);
+  cout<<"Digite uma tecla para embaralhar a imagem"<<endl;
+  waitKey();
+  for(int i=x1;i<x2;i++){
+    for(int j=y1;j<y2;j++){
+      c_image.at<uchar>(i,j) = image.at<uchar>(i+x2,j+y2);
+    }
+  }
+  //id = 1
+  for(int i=x1;i<x2;i++){
+    for(int j=y2;j<largura;j++){
+      c_image.at<uchar>(i,j) = image.at<uchar>(i+x2,j-y2);
+    }
+  }
+  //id2 = 2;
+  for(int i=x2;i<altura;i++){
+    for(int j=y1;j<y2;j++){
+      c_image.at<uchar>(i,j) = image.at<uchar>(i-x2,j+y2);
+    }
+  }
+  //id3 = 3;
+  for(int i=x2;i<altura;i++){
+    for(int j=y2;j<largura;j++){
+      c_image.at<uchar>(i,j) = image.at<uchar>(i-x2,j-y2);
+    }
+  }
+  //id4 = 4;
+
+Abaixo pode-se ver a imagem com as regiões trocadas.
+
+
+image::https://github.com/jrandson/pdi/blob/master/bieltrocado.png[Imagem com as regiões trocadas.]
+
 === Programa labeling.cpp ===
 Para o caso em que houver uma quantidade de regiões para ser rotulada superior ao número de tonalidades, a solução é reiniciar a flag de rotulação.
 Se houverem mais de 255 ocorrencias de bolhas a contagem continua, mas a rotulação é iniciada. Para isso ao invés de passar o valor do contador, passamos o valor do resto da divisão do contador por 255. Deste modo as tonalidades utilizadas começarão do valor 0 até 255.
@@ -49,6 +87,23 @@ nobjects=0;
     }
   }
 
+Para o caso em que precisa-se contar a quantidade de objetos, primeiro deve-se retirar os objetos que tocam as bordas da imagem, o problema é resolvido facilmente usando o floodfill nas bordas da imagem pintando os objetos de acordo com a cor de fundo da mesma, o código a seguir resolve esse problema:
+
+[source, c++]
+// Retirada de bordas
+  for(int i=0; i<height; i++){
+    for(int j=0; j<width; j++){
+	if(image.at<uchar>(i,j) == 255 && i == 1 || i == height - 1 || j == 1 || j == width - 1){
+		p.x=j;
+		p.y=i;
+		floodFill(image,p,0);
+	   }
+	}
+  }
+
+image::https://github.com/jrandson/pdi/blob/master/bolhas.png [imagem original]
+
+image::
 === Programa equalize.cpp ===
 Para equalizar os quadros capturados pelo vídeo,a única modificação realizada foi adicionar uma chamada para a função equalizeHist, antes do cálculo do histograma da imagem.
 
