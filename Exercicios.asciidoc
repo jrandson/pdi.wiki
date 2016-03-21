@@ -67,7 +67,6 @@ image.copyTo(c_image);
 
 Abaixo pode-se ver a imagem com as regiões trocadas.
 
-
 image::https://github.com/jrandson/pdi/blob/master/bieltrocado.png[Imagem com as regiões trocadas.]
 
 === Programa labeling.cpp ===
