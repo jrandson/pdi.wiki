@@ -4,9 +4,11 @@
 :source-highlighter: pygments
 :stem:
 :hardbreaks:
-== Processamento Digital de Imagens == 
 
-* link:https://github.com/jrandson/pdi/wiki/Primeira-Lista-de-Exercícios[Primeira Lista de Exercícios]
-* link:https://github.com/jrandson/pdi/wiki/Segunda-Lista-de-Exercicios[Segunda Lista de Exercícios]
+== Processamento Digital de Imagens ==
+= José Randson =
+= Victor Afonso Sabino =
+ * link:https://github.com/jrandson/pdi/wiki/Primeira-Lista-de-Exercícios[Primeira Lista de Exercícios]
+ * link:https://github.com/jrandson/pdi/wiki/Segunda-Lista-de-Exercicios[Segunda Lista de Exercícios]
 
  
