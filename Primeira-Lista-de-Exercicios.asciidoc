@@ -1,0 +1,228 @@
+:toc: left
+:toc-title: Titulo
+:toclevels: 4
+:source-highlighter: pygments
+:stem:
+:hardbreaks:
+
+= Processamento Digital de Imagens =
+
+José Randson  <jrandson@gmail.com>
+Victor Afonso <victorsabino@rocketmail.com>
+
+= Primeira Lista de Exercicios =
+
+=== Programa regions.cpp ===
+
+Neste exercício, o efeito que se pedia foi criado por meio de dois laços do tipo for ecadeados, cujos parâmetros
+foram as coordenadas dos dois pontos passados pelo usuário. Em cada iteração, modificava-se o valor do pixel da imagem como sendo pixelAtual = 255 - pixelAtual Desta forma foi possível criar o efeito de negativo na região definida pelos dois pontos informados pelo usuário.
+[source,c++]
+for(int i  = 0; i < s.width; i++){
+    for(int j = 0; j < s.height; j++){
+        d = sqrt(pow((x - i),2) + pow((y - j),2));
+        if(d <= r){
+           image.at<uchar>(i,j) = 255 - image.at<uchar>(i,j);
+        }
+    }
+  }
+
+Abaixo vemos a saída do script com a região definida pelo usuário em negativo.
+
+image::https://github.com/jrandson/pdi/blob/master/Unidade%20I/regions/negativo.png[Negativo da região escolhida pelo usuário]
+
+
+=== Programa trocaderegioes.cpp ===
+O programa troca_de_regioes fornece uma troca de regiões da imagem fornecida, cria-se uma cópia dela e a cópia é usada para fornecer a troca de regiões, após as iterações, a imagem é então embaralhada de acordo com os loops aqui feitos.
+
+[source,c++]
+image.copyTo(c_image);
+  namedWindow("janela",WINDOW_AUTOSIZE);
+  imshow("janela", image);
+  cout<<"Digite uma tecla para embaralhar a imagem"<<endl;
+  waitKey();
+  for(int i=x1;i<x2;i++){
+    for(int j=y1;j<y2;j++){
+      c_image.at<uchar>(i,j) = image.at<uchar>(i+x2,j+y2);
+    }
+  }
+  //id = 1
+  for(int i=x1;i<x2;i++){
+    for(int j=y2;j<largura;j++){
+      c_image.at<uchar>(i,j) = image.at<uchar>(i+x2,j-y2);
+    }
+  }
+  //id2 = 2;
+  for(int i=x2;i<altura;i++){
+    for(int j=y1;j<y2;j++){
+      c_image.at<uchar>(i,j) = image.at<uchar>(i-x2,j+y2);
+    }
+  }
+  //id3 = 3;
+  for(int i=x2;i<altura;i++){
+    for(int j=y2;j<largura;j++){
+      c_image.at<uchar>(i,j) = image.at<uchar>(i-x2,j-y2);
+    }
+  }
+  //id4 = 4;
+
+Abaixo pode-se ver a imagem com as regiões trocadas.
+
+image::https://github.com/jrandson/pdi/blob/master/bieltrocado.png[Imagem com as regiões trocadas.]
+
+=== Programa labeling.cpp ===
+Para o caso em que houver uma quantidade de regiões para ser rotulada superior ao número de tonalidades, a solução é reiniciar a flag de rotulação.
+Se houverem mais de 255 ocorrencias de bolhas a contagem continua, mas a rotulação é iniciada. Para isso ao invés de passar o valor do contador, passamos o valor do resto da divisão do contador por 255. Deste modo as tonalidades utilizadas começarão do valor 0 até 255.
+
+[source, c++]
+nobjects=0;
+  for(int i=0; i<height; i++){
+    for(int j=0; j<width; j++){
+      if(image.at<uchar>(i,j) == 255){  	
+    	nobjects++;        
+    	p.x=j;
+    	p.y=i;
+    	floodFill(image,p,(nobjects % 255));
+      }
+    }
+  }
+
+Para o caso em que precisa-se contar a quantidade de objetos, primeiro deve-se retirar os objetos que tocam as bordas da imagem, o problema é resolvido facilmente usando o floodfill nas bordas da imagem pintando os objetos de acordo com a cor de fundo da mesma, o código a seguir resolve esse problema:
+
+[source, c++]
+// Retirada de bordas
+  for(int i=0; i<height; i++){
+    for(int j=0; j<width; j++){
+	if(image.at<uchar>(i,j) == 255 && i == 1 || i == height - 1 || j == 1 || j == width - 1){
+		p.x=j;
+		p.y=i;
+		floodFill(image,p,0);
+	   }
+	}
+  }
+
+image::https://github.com/jrandson/pdi/blob/master/bolhas.png[imagem original] image::https://github.com/jrandson/pdi/blob/master/bolhasemborda.png[imagem com cor de fundo trocada]
+
+As imagens acima mostram a original e a imagem sem as bordas. 
+O próximo passo é mudar a cor de fundo da imagem para uma outra cor diferentes de preto, que neste caso será onde os buracos poderão ser contados, o código a seguir resolve o problema alterando a cor apenas das bordas da imagem.
+
+[source, c++]
+ //Mudando a cor do fundo da imagem
+  for(int i=0; i<height; i++){
+    for(int j=0; j<width; j++){
+	if(image.at<uchar>(i,j) == 0 && i == 1 || i == height - 1 || j == 1 || j == width - 1){
+		p.x=j;
+		p.y=i;
+		floodFill(image,p,20);
+	   }
+	}
+  }  
+
+image::https://github.com/jrandson/pdi/blob/master/bolhacordefundotrocada.png[imagem com cor das bordas trocada]
+
+A imagem acima mostra sutilmente a mudança de cor da imagem original, fazendo com que os buracos fiquem com uma cor diferente da cor de fundo da imagem, sendo assim possível contar os objetos com buraco e sem buraco. O próximo código resolve o problema de contagem de objetos com buracos e sem buracos, porém não foi possível distinguir um objeto com mais e um buraco. 
+
+[source, c++]
+  //Contando imagens com buracos
+  for(int i=0; i<height; i++){
+    for(int j=0; j<width; j++){
+	if(image.at<uchar>(i,j) == 0){
+		p.x=j;
+		p.y=i;
+		floodFill(image,p,255);
+		obj_with_hole++;
+	   }
+	}
+  }
+// contado a quantidade de objetos existentes
+  nobjects=0;
+  for(int i=0; i<height; i++){
+    for(int j=0; j<width; j++){
+	if(image.at<uchar>(i,j) == 255){
+		// achou um objeto
+		nobjects++;
+		p.x=j;
+		p.y=i;
+		floodFill(image,p,nobjects);
+	   }
+	}
+  }
+
+image::https://github.com/jrandson/pdi/blob/master/bolhapreenchida.png[Imagem pronta para ser verificada]
+
+A imagem acima está pronta para ser analisada e pronta para ser feita a contabilização de objetos, a saída do algoritmo será mostrada na figura abaixo. O valor 21 representa a quantidade de objetos encontrada. O restante é auto explicativo.
+
+image::https://github.com/jrandson/pdi/blob/master/bolhasquant.png[quantidade de objetos]
+
+=== Programa equalize.cpp ===
+Para equalizar os quadros capturados pelo vídeo,a única modificação realizada foi adicionar uma chamada para a função equalizeHist, antes do cálculo do histograma da imagem.
+
+Logo após a imagem ser separada nos planos R,G e B, cada um desses planos é passado como parâmetro para a função equalizeHist. conforme pode ser observado no código abaixo, a saída do processamento da função equalizeHist será guardada na própria variável de entrada, onde está armazenada a cor primária R,G ou B. 
+
+[source,c++]
+    cap >> imageEq;
+    split (imageEq, planesEq);
+    equalizeHist(planesEq[0],planesEq[0]);
+    equalizeHist(planesEq[1],planesEq[1]);
+    equalizeHist(planesEq[2],planesEq[2]);
+    merge(planesEq,imageEq);
+    calcHist(&planesEq[0], 1, 0, Mat(), histReq, 1,
+             &nbins, &histrange,
+             uniform, acummulate);
+    calcHist(&planesEq[1], 1, 0, Mat(), histGeq, 1,
+             &nbins, &histrange,
+             uniform, acummulate);
+    calcHist(&planesEq[2], 1, 0, Mat(), histBeq, 1,
+             &nbins, &histrange,
+             uniform, acummulate);
+
+Em seguida, o cálculo do histograma é calculado normalmente e exibido da mesma maneira que é feito nos exemplos do tutorial
+
+Abaixo vemos a imagem de um dos quadros equalizados durante a captura do vídeo.
+image::https://github.com/jrandson/pdi/blob/master/histogram/histogramEquilized.png[Quadro equalizado após a captura pela câmera de vídeo.]
+
+=== Programa motiondetector.cpp ===
+Para o motiondetector, foi usado a função compareHist() que retorna um valor que é tratado para uma simulação de um alarme, se houver qualquer diferença entre um histograma N e outro N+1 a função compareHist() retorna um valor que nesse caso foi chamado de d e então ele é tratado como um limiar, de acordo com a função de comparação utilizada. Foi usado apenas o histograma de cor vermelha para fins de comparação. O código a seguir resolve o problema proposto.
+
+[source, c++]
+	//Uma nova captura é feita aqui e um novo calculo do histograma e feito 
+	//De acordo com a matriz R ( N+1 );
+    cap >> image;
+    split (image, planes);
+    calcHist(&planes[0], 1, 0, Mat(), histAux, 1,
+             &nbins, &histrange,
+             uniform, acummulate);
+    normalize(histAux, histAux, 0, histImgR.rows, NORM_MINMAX, -1, Mat());
+    d = compareHist(histAux, histR,CV_COMP_BHATTACHARYYA);
+    if(d>0.05 )
+        cout<<"Warning Warning Warning"<<endl;
+    imshow("image1",image);
+
+
+No caso em que o d está próximo de 0, quer dizer que não existe nenhuma movimentação recente, caso haja alguma movimentação esse d aumenta podendo chegar a 1 que significa que a imagem anterior e totalmente diferente da imagem atual, ou seja, houve movimentação no instante da comparação dos histogramas N e N+1. O calculo do histograma (N) foi feito aproveitando o código fornecido. 
+
+=== Programa lapgauss.cpp ===
+
+Nesta questão, o efeito laplgauss foi obtido simplesmente aplicando um filtro laplaciano seguido de um filtro gaussiano.
+A chamada do filtro laplgauss pode ser feita apertando-se a tecla x.
+O código de exemplo de filtros precisou ser modificado para que esta nova funcionalidade de efeito fosse adicionada. As modificações são exibidas a no código a seguir.
+
+[source,c++]
+if(key == 'x'){
+  mask = Mat(3, 3, CV_32F, laplacian);
+  filter2D(frame32f, frameFiltered, frame32f.depth(), mask, Point(1,1), 0);
+  mask = Mat(3, 3, CV_32F, gauss);
+  filter2D(frame32f, frameFiltered, frame32f.depth(), mask, Point(1,1), 0);
+
+}
+else{
+  filter2D(frame32f, frameFiltered, frame32f.depth(), mask, Point(1,1), 0);
+}
+
+Se outra tecla diferente de x for apertada, o script selecionará outra máscara diferente.
+
+A saída da imagem processada com o filtro laplgauss é exibida abaixo.
+
+image::https://github.com/jrandson/pdi/blob/master/filtro_espacial/lapgaus.png[Quadro filtrado com a máscara Laplgauss]
+
+=== Programa tiltshift.cpp ===
+=== Programa tiltshiftvideo.cpp ===
