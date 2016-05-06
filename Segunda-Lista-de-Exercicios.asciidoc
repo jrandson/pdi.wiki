@@ -5,9 +5,17 @@
 :stem:
 :hardbreaks:
 
-= Processamento Digital de Imagens =
-
 José Randson  <jrandson@gmail.com>
 Victor Afonso <victorsabino@rocketmail.com>
 
-= Segunda Lista de Exercicios =
+== Segunda Lista de Exercicios ==
+
+= Exercício 8.1 =
+
+A ideia desta atividade era desenvolver um filtro homomórfico e aplicá-lo a uma imagem mal iluminada. Seguindo todos os passos apresentados pelo tutorial, foi feito a troca do filtro usado no tutorial e acrescentado a possibilidade de alterar os parâmetros do filtro D0 (frequência de corte), Gama_L, Gama_G e a ordem do filtro usando a função createTrackbar() do OpenCV. Feito isso, uma imagem com baixa iluminação de Monalisa foi usada para o teste do filtro, e o resultado é mostrado na link:https://github.com/jrandson/pdi/blob/master/Unidade%20II/filtro/monalisa.png[Imagem Com e sem Filtro]. 
+
+image::https://github.com/jrandson/pdi/blob/master/Unidade%20II/filtro/monalisa.png[Imagem com e sem Filtro]  
+
+Pode-se perceber que a imagem da Direita (Imagem com filtro) está com a iluminação corrigida, ou melhorada, em comparação com a imagem da esquerda (Imagem sem filtro). O código utilizado para a implementação do Filtro pode ser visto aqui: link:https://github.com/jrandson/pdi/blob/master/Unidade%20II/filtro/filtro_homo.cpp[Codigo do Filtro Homomorfico].
+Lembrando que o código usado para a implementação foi baseado no código fornecido pelo tutorial.
+  
