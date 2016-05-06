@@ -1,0 +1,13 @@
+:toc: left
+:toc-title: Titulo
+:toclevels: 4
+:source-highlighter: pygments
+:stem:
+:hardbreaks:
+
+= Processamento Digital de Imagens =
+
+José Randson  <jrandson@gmail.com>
+Victor Afonso <victorsabino@rocketmail.com>
+
+= Segunda Lista de Exercicios =
