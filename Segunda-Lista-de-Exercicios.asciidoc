@@ -19,4 +19,51 @@ Pode-se perceber que a imagem da Direita (Imagem com filtro) está com a ilumina
 Lembrando que o código usado para a implementação foi baseado no código fornecido pelo tutorial.
 
 == Exercício 11.1 ==
+
+Como foi proposto pelo exercício 11.1 do tutorial sobre Pontolhismo e filtro de Canny, esta atividade tem como objetivo utilizar as bordas geradas pelo filtro de Canny para melhorar a qualidade da imagem gerada pelo método do Pontilhismo.
+
+O Algoritmo é descrito a seguir.
+
+Foi criada uma função chamada on_trackbar_canny que é chamada toda vez que mudamos os parâmetros do filtro nos trackbars
+
+O primeiro passo do algoritmo é aplicar o filtro de canny na imagem carregada, armazenando a imagem em Canny na varíavel cannyImage.
+
+[source,c++]
+   Canny(image, cannyImage, top_slider, 3*top_slider); 
+
+ Uma vez que uma imagem é gerada com o filtro de Canny, podemos percorrê-la e usar as coordenadas de suas bordas  para pintar os pontos na nova imagem que será gerada. 
+As cores destes pontos serão pegas da imagem original, nas mesmas coordenadas em que as bordas foram geradas pelo filtro de Canny.
+
+
+[source, c++]
+
+for(auto i : xrange){
+    random_shuffle(yrange.begin(), yrange.end());
+    for(auto j : yrange){      
+      x = i+rand()%(2*jitter)-jitter+1;
+      y = j+rand()%(2*jitter)-jitter+1;
+      gray = cannyImage.at<uchar>(x,y);
+      val[0] = (int)(image.at<Vec3b>(x,y)[2]);
+      val[1] = (int)(image.at<Vec3b>(x,y)[1]);
+      val[2] = (int)(image.at<Vec3b>(x,y)[0]); 
+      circle(cannyPoints,
+             cv::Point(y,x),
+             raio,
+             CV_RGB(val[0],val[1],val[2]),
+             -1,
+             CV_AA);
+    }
+  } 
+
+Em cada iteração do for, as coordenadas do ponto (x,y) onde será desenhado o ponto, sofre uma variação aleatória para simular a imprecisão do "pintor" na criação da imagem.
+
+A imagem utlizada para testar o algoritmo é exibibida na figura abaixo
+
+image::https://github.com/jrandson/pdi/blob/master/Unidade%20II/cannypoints/pordosol.png?raw=true[Imagem original]
+
+Logo após a imagem ser filtrada pelo algoritmo cannypoints temos como saída a imagem abaixo 
+
+image::https://github.com/jrandson/pdi/blob/master/Unidade%20II/cannypoints/cannyPoints.jpg?raw=true[Imagem filtra com CannyPoints]
+
+Neste https://github.com/jrandson/pdi/blob/master/Unidade%20II/cannypoints/cannypoints.cpp[link]  é possível encontrar o código deste filtro.
   
